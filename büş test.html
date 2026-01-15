@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kısa Bir Test</title>
+  <style>
+    body {
+      background: url('arka-plan.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+    }
+
+    .box {
+      position: relative;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      width: 340px;
+      text-align: center;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+      z-index: 2;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #4a6cff;
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #3a59d9;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 15px;
+      color: #25D366;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="box">
+  <h2 id="question">Kısa bir test. Hazırsan başlayalım.</h2>
+  <div id="answers">
+    <button onclick="nextQuestion(1)">Başla</button>
+  </div>
+</div>
+
+<script>
+  let score = 0;
+  let current = 0;
+
+  const questions = [
+    { q: "Bir konuda karar verirken daha çok neye güvenirsin?", a: [{text:"Mantığıma",value:1},{text:"Hislerime",value:0}] },
+    { q: "Bir insanı tanımak için zaman gerekir mi?", a: [{text:"Evet",value:1},{text:"Hayır",value:0}] },
+    { q: "Gün içindeki küçük olaylar ruh halini etkiler mi?", a: [{text:"Evet",value:1},{text:"Çok etkilemez",value:0}] },
+    { q: "Tutarlılık senin için önemli midir?", a: [{text:"Evet",value:1},{text:"Pek değil",value:0}] },
+    { q: "Sessiz kalmak her zaman ilgisizlik midir?", a: [{text:"Hayır",value:1},{text:"Bazen",value:0}] },
+    { q: "İnsanlar her zaman duygularını açıkça ifade edebilir mi?", a: [{text:"Hayır",value:1},{text:"Evet",value:0}] },
+    { q: "Zor bir durumda yalnız kalmayı tercih eder misin?", a: [{text:"Evet",value:1},{text:"Hayır",value:0}] },
+    { q: "Davranışlar mı sözler mi daha belirleyicidir?", a: [{text:"Davranışlar",value:1},{text:"Sözler",value:0}] },
+    { q: "Herkes her şeyini paylaşmak zorunda mıdır?", a: [{text:"Hayır",value:1},{text:"Evet",value:0}] },
+    { q: "Güven zamanla mı oluşur?", a: [{text:"Zamanla",value:1},{text:"Baştan",value:0}] },
+    { q: "Hayatında düzen senin için önemli midir?", a: [{text:"Evet",value:1},{text:"Pek değil",value:0}] },
+    { q: "Kararsız kalmak seni rahatsız eder mi?", a: [{text:"Evet",value:1},{text:"Hayır",value:0}] },
+    { q: "İnsanların değişebileceğine inanır mısın?", a: [{text:"Evet",value:1},{text:"Hayır",value:0}] },
+    { q: "Kendini daha rahat hissettiğin ortam hangisi?", a: [{text:"Tanıdık",value:1},{text:"Yeni",value:0}] },
+    { q: "Bu sorular seni düşünmeye itti mi?", a: [{text:"Evet",value:1},{text:"Hayır",value:0}] }
+  ];
+
+  function nextQuestion(val) {
+    score += val;
+    current++;
+
+    if (current < questions.length) {
+      document.getElementById("question").innerText = questions[current].q;
+      const answersDiv = document.getElementById("answers");
+      answersDiv.innerHTML = "";
+      questions[current].a.forEach(ans => {
+        const btn = document.createElement("button");
+        btn.innerText = ans.text;
+        btn.onclick = () => nextQuestion(ans.value);
+        answersDiv.appendChild(btn);
+      });
+    } else {
+      finish();
+    }
+  }
+
+  function finish() {
+    const q = document.getElementById("question");
+    const a = document.getElementById("answers");
+
+    if (score >= 11) {
+      q.innerText = "Sonuç";
+      a.innerHTML = `<p>Kararlarını düşünerek veren, sınırlarını bilen ve insanları zamanla tanımayı tercih eden bir yapın var. Netlik senin için önemli.</p>
+      <a href=\"https://wa.me/905412670584?text=Testi%20bitirdim%20ve%20sonucu%20okudum\" target=\"_blank\">WhatsApp'tan yaz</a>`;
+    } else if (score >= 7) {
+      q.innerText = "Sonuç";
+      a.innerHTML = `<p>Denge arayan, hem mantığına hem hislerine kulak veren birisin. İnsanları anlamaya çalışıyorsun ama mesafeni de koruyorsun.</p>
+      <a href=\"https://wa.me/905412670584?text=Testi%20bitirdim%20sonucu%20okudum\" target=\"_blank\">WhatsApp'tan yaz</a>`;
+    } else {
+      q.innerText = "Sonuç";
+      a.innerHTML = `<p>Daha sezgisel ve anı yaşayan bir yapın var. Zamanla netleşen, akışta ilerlemeyi seven birisin.</p>
+      <a href=\"https://wa.me/905412670584?text=Testi%20bitirdim\" target=\"_blank\">WhatsApp'tan yaz</a>`;
+    }
+  }
+</script>
+
+</body>
+</html>
